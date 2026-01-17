@@ -1,0 +1,33 @@
+{
+  "name": "crop-studio-code",
+  "version": "1.0.0",
+  "description": "A powerful AI-driven code editor and development studio from Global Company",
+  "main": "src/index.js",
+  "bin": {
+    "crop": "bin/cli.js"
+  },
+  "scripts": {
+    "start": "node bin/cli.js",
+    "dev": "node bin/cli.js --dev",
+    "test": "node tests/test.js"
+  },
+  "keywords": [
+    "code-editor",
+    "ai",
+    "development",
+    "cli",
+    "crop-studio"
+  ],
+  "author": "Global Company",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "inquirer": "^8.2.5",
+    "fs-extra": "^10.1.0",
+    "axios": "^1.4.0",
+    "dotenv": "^16.0.3"
+  },
+  "devDependencies": {
+    "eslint": "^8.40.0"
+  }
+}
