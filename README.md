@@ -2,7 +2,7 @@
 
 ![Crop Studio Code Logo](assets/logo.jpg)
 
-**A Powerful AI-Driven Development Studio from Global Company**
+**A Powerful AI-Driven Development Studio**
 
 ---
 
@@ -11,6 +11,7 @@
 - [Overview](#overview) | [نظرة عامة](#نظرة-عامة)
 - [Features](#features) | [المميزات](#المميزات)
 - [Installation](#installation) | [التثبيت](#التثبيت)
+- [Quick Start](#quick-start) | [البدء السريع](#البدء-السريع)
 - [Usage](#usage) | [الاستخدام](#الاستخدام)
 - [Commands](#commands) | [الأوامر](#الأوامر)
 - [Project Structure](#project-structure) | [هيكلية المشروع](#هيكلية-المشروع)
@@ -21,7 +22,7 @@
 
 ## Overview
 
-**Crop Studio Code** is a next-generation AI-powered development studio that combines intelligent code generation, analysis, and debugging capabilities in a single, powerful CLI application. Built for modern developers who want to accelerate their workflow with artificial intelligence.
+**Crop Studio Code (CSC)** is a next-generation AI-powered development studio that combines intelligent code generation, analysis, and debugging capabilities in a single, powerful CLI application. Built for modern developers who want to accelerate their workflow with artificial intelligence.
 
 ### Key Highlights:
 - 🤖 **AI-Powered Code Generation** - Generate code snippets in multiple programming languages
@@ -30,12 +31,13 @@
 - ✨ **Smart Refactoring** - Automatically improve code quality and maintainability
 - 💬 **Interactive Chat** - Converse with AI about your code
 - 🛡️ **Security First** - Built-in security checks and best practices
+- 🔧 **Builder with Agent** - Interactive setup and configuration assistant
 
 ---
 
 ## نظرة عامة
 
-**Crop Studio Code** هو استوديو تطوير جديد مدعوم بالذكاء الاصطناعي يجمع بين قدرات توليد الأكواد الذكية والتحليل والتصحيح في تطبيق CLI واحد قوي. مصمم للمطورين العصريين الذين يريدون تسريع سير عملهم باستخدام الذكاء الاصطناعي.
+**Crop Studio Code (CSC)** هو استوديو تطوير جديد مدعوم بالذكاء الاصطناعي يجمع بين قدرات توليد الأكواد الذكية والتحليل والتصحيح في تطبيق CLI واحد قوي. مصمم للمطورين العصريين الذين يريدون تسريع سير عملهم باستخدام الذكاء الاصطناعي.
 
 ### المميزات الرئيسية:
 - 🤖 **توليد الأكواد بالذكاء الاصطناعي** - توليد مقاطع أكواد بلغات برمجية متعددة
@@ -44,6 +46,7 @@
 - ✨ **إعادة هيكلة ذكية** - تحسين جودة الأكواد والصيانة تلقائياً
 - 💬 **محادثة تفاعلية** - تحدث مع الذكاء الاصطناعي حول أكوادك
 - 🛡️ **الأمان أولاً** - فحوصات أمنية مدمجة وأفضل الممارسات
+- 🔧 **Builder with Agent** - مساعد الإعداد والتكوين التفاعلي
 
 ---
 
@@ -82,62 +85,88 @@ Improve your code automatically:
 ### 5. Interactive Chat
 Ask questions about your code and get instant answers from AI.
 
+### 6. Builder with Agent
+Interactive setup wizard that guides you through:
+- Initial configuration
+- API key setup
+- Dependency installation
+- Development environment setup
+
 ---
 
 ## المميزات
 
 ### 1. توليد الأكواد
-توليد أكواد جاهزة للإنتاج بلغتك البرمجية المفضلة:
-- جافا سكريبت / تايب سكريبت
-- بايثون
-- جافا
-- جو
-- راست
-- وغيرها...
+توليد أكواد جاهزة للإنتاج بلغتك البرمجية المفضلة
 
 ### 2. تحليل الأكواد
-تحليل شامل يتضمن:
-- حساب التعقيد الحلقي
-- مؤشر الصيانة
-- كشف الثغرات الأمنية
-- توصيات الأداء
-- فحص أسلوب الأكواد
+تحليل شامل يتضمن كشف الثغرات والأخطاء
 
 ### 3. شرح الأكواد
-فهم أي مقطع أكواد مع شروحات مدعومة بالذكاء الاصطناعي:
-- تفصيل سطر تلو الآخر
-- تحديد الغرض من الدالة
-- شرح تدفق المنطق
+فهم أي مقطع أكواد مع شروحات مدعومة بالذكاء الاصطناعي
 
 ### 4. إعادة الهيكلة الذكية
-تحسين أكوادك تلقائياً:
-- تطبيق أفضل الممارسات
-- تحسين الأداء
-- توحيد أسلوب الأكواد
-- تحسين التوثيق
+تحسين أكوادك تلقائياً
 
 ### 5. المحادثة التفاعلية
-اسأل أسئلة حول أكوادك واحصل على إجابات فورية من الذكاء الاصطناعي.
+اسأل أسئلة حول أكوادك واحصل على إجابات فورية
+
+### 6. Builder with Agent
+مساعد الإعداد التفاعلي الذي يرشدك خلال العملية
 
 ---
 
 ## Installation
 
 ### Prerequisites
-- Node.js 14.0 or higher
-- npm or yarn
+- **Node.js** 14.0 or higher
+- **npm** or **yarn**
+- **Git** (for cloning the repository)
 
-### Install from npm
-```bash
-npm install -g crop-studio-code
+### Windows Installation (CMD/PowerShell)
+
+#### Step 1: Download and Extract
+```cmd
+# Using Git
+git clone https://github.com/global-developers-labs/crop-studio-code.git
+cd crop-studio-code
+
+# OR Download ZIP and extract manually
+# Then open CMD in the extracted folder
 ```
 
-### Install from source
+#### Step 2: Install Dependencies
+```cmd
+npm install
+```
+
+#### Step 3: Link Globally (Optional)
+```cmd
+npm link
+```
+
+#### Step 4: Run the Application
+```cmd
+# Using npm
+npm start
+
+# OR using the csc command (if linked globally)
+csc
+```
+
+### Linux/Mac Installation
+
 ```bash
 git clone https://github.com/global-developers-labs/crop-studio-code.git
 cd crop-studio-code
 npm install
 npm link
+csc
+```
+
+### Install from npm (Coming Soon)
+```bash
+npm install -g crop-studio-code
 ```
 
 ---
@@ -145,20 +174,53 @@ npm link
 ## التثبيت
 
 ### المتطلبات
-- Node.js 14.0 أو أحدث
-- npm أو yarn
+- **Node.js** 14.0 أو أحدث
+- **npm** أو **yarn**
+- **Git** (لاستنساخ المستودع)
 
-### التثبيت من npm
-```bash
-npm install -g crop-studio-code
-```
+### التثبيت على Windows (CMD/PowerShell)
 
-### التثبيت من المصدر
-```bash
+#### الخطوة 1: التحميل والاستخراج
+```cmd
 git clone https://github.com/global-developers-labs/crop-studio-code.git
 cd crop-studio-code
+```
+
+#### الخطوة 2: تثبيت المكتبات
+```cmd
 npm install
-npm link
+```
+
+#### الخطوة 3: تشغيل التطبيق
+```cmd
+npm start
+```
+
+---
+
+## Quick Start
+
+### Using Builder with Agent (Recommended)
+```bash
+npm start
+# Select "Builder with Agent" from the menu
+# Follow the interactive setup wizard
+```
+
+### Using CSC Command
+```bash
+csc
+# or
+crop-studio-code
+```
+
+---
+
+## البدء السريع
+
+### استخدام Builder with Agent (موصى به)
+```bash
+npm start
 ```
 
 ---
@@ -167,13 +229,13 @@ npm link
 
 ### Start the Application
 ```bash
-crop
+npm start
 ```
 
 or
 
 ```bash
-npm start
+csc
 ```
 
 ### Interactive Menu
@@ -186,8 +248,9 @@ Once launched, you'll see an interactive menu with the following options:
 5. **Open File** - Load a code file for analysis
 6. **Save File** - Save generated or modified code
 7. **Chat with AI** - Have a conversation about your code
-8. **Settings** - Configure API keys and preferences
-9. **Exit** - Close the application
+8. **Builder with Agent** - Interactive setup and configuration
+9. **Settings** - Configure API keys and preferences
+10. **Exit** - Close the application
 
 ---
 
@@ -195,83 +258,57 @@ Once launched, you'll see an interactive menu with the following options:
 
 ### بدء التطبيق
 ```bash
-crop
+npm start
 ```
 
 أو
 
 ```bash
-npm start
+csc
 ```
-
-### القائمة التفاعلية
-بمجرد التشغيل، ستشاهد قائمة تفاعلية بالخيارات التالية:
-
-1. **توليد الأكواد** - إنشاء أكواد جديدة من أوصاف باللغة الطبيعية
-2. **تحليل الأكواد** - تحليل الأكواد المحملة للبحث عن المشاكل والتحسينات
-3. **شرح الأكواد** - احصل على شروحات مدعومة بالذكاء الاصطناعي
-4. **إعادة هيكلة الأكواد** - تحسين جودة الأكواد تلقائياً
-5. **فتح ملف** - تحميل ملف أكواد للتحليل
-6. **حفظ ملف** - حفظ الأكواد المولدة أو المعدلة
-7. **محادثة مع الذكاء الاصطناعي** - إجراء محادثة حول أكوادك
-8. **الإعدادات** - تكوين مفاتيح API والتفضيلات
-9. **خروج** - إغلاق التطبيق
 
 ---
 
 ## Commands
 
-### Generate Code
+### Main Commands
 ```bash
-crop generate
-```
-Prompts for code description and programming language, then generates code.
+# Start interactive CLI
+npm start
+csc
 
-### Analyze Code
-```bash
-crop analyze
-```
-Analyzes the currently loaded code for quality, security, and performance issues.
+# Run setup wizard
+csc setup
 
-### Explain Code
-```bash
-crop explain
-```
-Provides a detailed explanation of the loaded code.
+# Generate code
+csc generate
 
-### Refactor Code
-```bash
-crop refactor
+# Analyze code
+csc analyze
+
+# Explain code
+csc explain
+
+# Refactor code
+csc refactor
 ```
-Suggests and applies code improvements.
 
 ---
 
 ## الأوامر
 
-### توليد الأكواد
+### الأوامر الرئيسية
 ```bash
-crop generate
-```
-يطلب وصف الأكواد ولغة البرمجة، ثم يولد الأكواد.
+# بدء واجهة سطر الأوامر التفاعلية
+npm start
+csc
 
-### تحليل الأكواد
-```bash
-crop analyze
-```
-يحلل الأكواد المحملة حالياً للبحث عن مشاكل الجودة والأمان والأداء.
+# تشغيل معالج الإعداد
+csc setup
 
-### شرح الأكواد
-```bash
-crop explain
+# توليد الأكواد
+csc generate
 ```
-يوفر شرحاً مفصلاً للأكواد المحملة.
-
-### إعادة هيكلة الأكواد
-```bash
-crop refactor
-```
-يقترح ويطبق تحسينات الأكواد.
 
 ---
 
@@ -280,11 +317,14 @@ crop refactor
 ```
 crop-studio-code/
 ├── bin/
-│   └── cli.js                 # Main CLI entry point
+│   ├── cli.js                 # Main CLI entry point
+│   └── csc                    # CSC command shortcut
 ├── src/
 │   ├── index.js              # Main module exports
 │   ├── ai-engine.js          # AI core engine
-│   └── code-analyzer.js      # Code analysis module
+│   ├── code-analyzer.js      # Code analysis module
+│   ├── builder-agent.js      # Builder with Agent module
+│   └── setup.js              # Setup wizard
 ├── assets/
 │   └── logo.jpg              # Project logo
 ├── tests/
@@ -302,21 +342,12 @@ crop-studio-code/
 
 ```
 crop-studio-code/
-├── bin/
-│   └── cli.js                 # نقطة دخول CLI الرئيسية
-├── src/
-│   ├── index.js              # تصدير الوحدات الرئيسية
-│   ├── ai-engine.js          # محرك الذكاء الاصطناعي
-│   └── code-analyzer.js      # وحدة تحليل الأكواد
-├── assets/
-│   └── logo.jpg              # شعار المشروع
-├── tests/
-│   └── test.js               # مجموعة الاختبارات
-├── docs/
-│   └── API.md                # توثيق API
-├── package.json              # تبعيات المشروع
-├── README.md                 # هذا الملف
-└── LICENSE                   # ترخيص MIT
+├── bin/                      # ملفات التنفيذ
+├── src/                      # الأكواد الأساسية
+├── assets/                   # الموارد والصور
+├── tests/                    # الاختبارات
+├── docs/                     # التوثيق
+└── package.json             # تبعيات المشروع
 ```
 
 ---
@@ -332,21 +363,6 @@ CROP_AI_URL=https://api.crop-studio.io
 
 # Language preference
 CROP_LANGUAGE=en  # or 'ar' for Arabic
-```
-
----
-
-## متغيرات البيئة
-
-قم بتكوين متغيرات البيئة هذه لتحسين الوظائف:
-
-```bash
-# تكوين API الذكاء الاصطناعي
-CROP_AI_KEY=your_api_key_here
-CROP_AI_URL=https://api.crop-studio.io
-
-# تفضيل اللغة
-CROP_LANGUAGE=en  # أو 'ar' للعربية
 ```
 
 ---
@@ -368,9 +384,9 @@ We welcome contributions! Please follow these steps:
 نرحب بالمساهمات! يرجى اتباع هذه الخطوات:
 
 1. قم بـ Fork المستودع
-2. أنشئ فرع للميزة (`git checkout -b feature/amazing-feature`)
-3. قم بـ Commit التغييرات (`git commit -m 'Add amazing feature'`)
-4. ادفع إلى الفرع (`git push origin feature/amazing-feature`)
+2. أنشئ فرع للميزة
+3. قم بـ Commit التغييرات
+4. ادفع إلى الفرع
 5. افتح Pull Request
 
 ---
@@ -381,18 +397,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-## About Global Company
+## Built by Alpha B Team
 
-**Crop Studio Code** is part of the **Rebranding Identity Project 2026** by Global Company.
-
-- **Website**: [Global Company](https://global-company.com)
-- **Email**: info@global-company.com
-
----
-
-## About Manus
-
-Built with ❤️ by **Manus** - Your AI Development Assistant
+**Crop Studio Code** is developed and maintained by the Alpha B Team.
 
 ---
 
@@ -401,5 +408,7 @@ Built with ❤️ by **Manus** - Your AI Development Assistant
 For issues, questions, or feature requests, please open an issue on [GitHub Issues](https://github.com/global-developers-labs/crop-studio-code/issues).
 
 ---
+
+**Unbound at Crop Studio Code** 🌾
 
 **Happy Coding! 🚀**

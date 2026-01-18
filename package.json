@@ -1,33 +1,58 @@
 {
   "name": "crop-studio-code",
   "version": "1.0.0",
-  "description": "A powerful AI-driven code editor and development studio from Global Company",
+  "description": "Crop Studio Code (CSC) - A powerful AI-driven development studio with code generation, analysis, and intelligent debugging",
   "main": "src/index.js",
+  "type": "commonjs",
+  "preferGlobal": true,
   "bin": {
-    "crop": "bin/cli.js"
+    "crop": "bin/cli.js",
+    "csc": "bin/cli.js",
+    "crop-studio-code": "bin/cli.js"
   },
   "scripts": {
     "start": "node bin/cli.js",
     "dev": "node bin/cli.js --dev",
-    "test": "node tests/test.js"
+    "setup": "node bin/setup.js",
+    "builder": "node bin/cli.js builder",
+    "test": "node tests/test.js",
+    "postinstall": "node bin/setup.js"
   },
   "keywords": [
     "code-editor",
     "ai",
     "development",
     "cli",
-    "crop-studio"
+    "crop-studio",
+    "csc",
+    "code-generation",
+    "code-analysis",
+    "ai-powered",
+    "developer-tools"
   ],
-  "author": "Global Company",
+  "author": "Alpha B Team",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/global-developers-labs/crop-studio-code.git"
+  },
+  "homepage": "https://github.com/global-developers-labs/crop-studio-code#readme",
+  "bugs": {
+    "url": "https://github.com/global-developers-labs/crop-studio-code/issues"
+  },
   "dependencies": {
     "chalk": "^4.1.2",
     "inquirer": "^8.2.5",
     "fs-extra": "^10.1.0",
     "axios": "^1.4.0",
-    "dotenv": "^16.0.3"
+    "dotenv": "^16.0.3",
+    "commander": "^9.4.1"
   },
   "devDependencies": {
     "eslint": "^8.40.0"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
   }
 }

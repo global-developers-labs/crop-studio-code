@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * Crop Studio Code - CLI Interface
+ * Crop Studio Code (CSC) - CLI Interface
  * Main entry point for the application
+ * Unbound at Crop Studio Code
  */
 
 const chalk = require('chalk');
@@ -10,17 +11,28 @@ const inquirer = require('inquirer');
 const fs = require('fs-extra');
 const path = require('path');
 const CropAIEngine = require('../src/ai-engine');
+const CodeAnalyzer = require('../src/code-analyzer');
+const BuilderAgent = require('../src/builder-agent');
 
 const VERSION = '1.0.0';
 
 class CropStudioCLI {
     constructor() {
         this.ai = new CropAIEngine();
+        this.analyzer = new CodeAnalyzer();
         this.currentFile = null;
         this.currentCode = '';
     }
 
     async start() {
+        // Check for command line arguments
+        const args = process.argv.slice(2);
+        
+        if (args.length > 0) {
+            await this.handleCommand(args[0], args.slice(1));
+            return;
+        }
+
         console.clear();
         this.printBanner();
         
@@ -37,7 +49,8 @@ class CropStudioCLI {
                         { name: '✨ Refactor Code', value: 'refactor' },
                         { name: '📂 Open File', value: 'open' },
                         { name: '💾 Save File', value: 'save' },
-                        { name: '📋 Chat with AI', value: 'chat' },
+                        { name: '💬 Chat with AI', value: 'chat' },
+                        { name: '🔧 Builder with Agent', value: 'builder' },
                         { name: '⚙️ Settings', value: 'settings' },
                         { name: '❌ Exit', value: 'exit' }
                     ]
@@ -66,6 +79,9 @@ class CropStudioCLI {
                 case 'chat':
                     await this.chatWithAI();
                     break;
+                case 'builder':
+                    await this.runBuilderAgent();
+                    break;
                 case 'settings':
                     await this.showSettings();
                     break;
@@ -73,6 +89,41 @@ class CropStudioCLI {
                     this.exit();
                     return;
             }
+        }
+    }
+
+    async handleCommand(command, args) {
+        switch (command) {
+            case 'setup':
+            case 'builder':
+                const builder = new BuilderAgent();
+                await builder.start();
+                break;
+            case 'generate':
+                await this.generateCode();
+                break;
+            case 'analyze':
+                await this.analyzeCode();
+                break;
+            case 'explain':
+                await this.explainCode();
+                break;
+            case 'refactor':
+                await this.refactorCode();
+                break;
+            case 'version':
+            case '-v':
+            case '--version':
+                console.log(`Crop Studio Code v${VERSION}`);
+                break;
+            case 'help':
+            case '-h':
+            case '--help':
+                this.printHelp();
+                break;
+            default:
+                console.log(chalk.red(`Unknown command: ${command}`));
+                this.printHelp();
         }
     }
 
@@ -88,17 +139,17 @@ class CropStudioCLI {
                 type: 'list',
                 name: 'language',
                 message: chalk.green('Select programming language:'),
-                choices: ['javascript', 'python', 'java', 'typescript', 'go', 'rust']
+                choices: ['javascript', 'python', 'java', 'typescript', 'go', 'rust', 'csharp', 'php']
             }
         ]);
 
         try {
             const code = await this.ai.generateCode(prompt, language);
-            console.log(chalk.yellow('\n' + '='.repeat(50)));
+            console.log(chalk.yellow('\n' + '='.repeat(60)));
             console.log(chalk.cyan('Generated Code:'));
-            console.log(chalk.yellow('='.repeat(50)));
+            console.log(chalk.yellow('='.repeat(60)));
             console.log(code);
-            console.log(chalk.yellow('='.repeat(50) + '\n'));
+            console.log(chalk.yellow('='.repeat(60) + '\n'));
 
             this.currentCode = code;
 
@@ -127,22 +178,35 @@ class CropStudioCLI {
 
         try {
             const analysis = await this.ai.analyzeCode(this.currentCode);
-            console.log(chalk.yellow('\n' + '='.repeat(50)));
+            const report = this.analyzer.generateReport(this.currentCode);
+
+            console.log(chalk.yellow('\n' + '='.repeat(60)));
             console.log(chalk.cyan('Code Analysis Report:'));
-            console.log(chalk.yellow('='.repeat(50)));
+            console.log(chalk.yellow('='.repeat(60)));
+            
             console.log(chalk.green(`✓ Safe: ${analysis.safe ? 'Yes' : 'No'}`));
+            console.log(chalk.green(`Lines: ${report.quality.lines}`));
+            console.log(chalk.green(`Complexity: ${report.quality.complexity}`));
+            console.log(chalk.green(`Maintainability: ${report.quality.maintainability.toFixed(2)}/100`));
             
             if (analysis.issues.length > 0) {
                 console.log(chalk.red('\nIssues Found:'));
                 analysis.issues.forEach(issue => console.log(`  ${issue}`));
             }
 
-            if (analysis.suggestions.length > 0) {
-                console.log(chalk.blue('\nSuggestions:'));
-                analysis.suggestions.forEach(suggestion => console.log(`  • ${suggestion}`));
+            if (report.vulnerabilities.length > 0) {
+                console.log(chalk.red('\nSecurity Vulnerabilities:'));
+                report.vulnerabilities.forEach(vuln => 
+                    console.log(`  ⚠️ ${vuln.name} (${vuln.severity})`)
+                );
             }
 
-            console.log(chalk.yellow('='.repeat(50) + '\n'));
+            if (report.recommendations.length > 0) {
+                console.log(chalk.blue('\nRecommendations:'));
+                report.recommendations.forEach(rec => console.log(`  • ${rec}`));
+            }
+
+            console.log(chalk.yellow('='.repeat(60) + '\n'));
         } catch (error) {
             console.error(chalk.red(`Error: ${error.message}`));
         }
@@ -156,11 +220,11 @@ class CropStudioCLI {
 
         try {
             const explanation = await this.ai.explainCode(this.currentCode);
-            console.log(chalk.yellow('\n' + '='.repeat(50)));
+            console.log(chalk.yellow('\n' + '='.repeat(60)));
             console.log(chalk.cyan('Code Explanation:'));
-            console.log(chalk.yellow('='.repeat(50)));
+            console.log(chalk.yellow('='.repeat(60)));
             console.log(explanation);
-            console.log(chalk.yellow('='.repeat(50) + '\n'));
+            console.log(chalk.yellow('='.repeat(60) + '\n'));
         } catch (error) {
             console.error(chalk.red(`Error: ${error.message}`));
         }
@@ -174,11 +238,11 @@ class CropStudioCLI {
 
         try {
             const refactored = await this.ai.refactorCode(this.currentCode);
-            console.log(chalk.yellow('\n' + '='.repeat(50)));
+            console.log(chalk.yellow('\n' + '='.repeat(60)));
             console.log(chalk.cyan('Refactored Code:'));
-            console.log(chalk.yellow('='.repeat(50)));
+            console.log(chalk.yellow('='.repeat(60)));
             console.log(refactored);
-            console.log(chalk.yellow('='.repeat(50) + '\n'));
+            console.log(chalk.yellow('='.repeat(60) + '\n'));
 
             const { use } = await inquirer.prompt([
                 {
@@ -271,6 +335,11 @@ class CropStudioCLI {
         }
     }
 
+    async runBuilderAgent() {
+        const builder = new BuilderAgent();
+        await builder.start();
+    }
+
     async showSettings() {
         const { setting } = await inquirer.prompt([
             {
@@ -280,7 +349,7 @@ class CropStudioCLI {
                 choices: [
                     { name: '🔑 API Key', value: 'api' },
                     { name: '🌐 Language', value: 'language' },
-                    { name: '📊 About', value: 'about' },
+                    { name: '📊 Version', value: 'version' },
                     { name: '← Back', value: 'back' }
                 ]
             }
@@ -294,10 +363,10 @@ class CropStudioCLI {
             case 'language':
                 console.log(chalk.yellow('\nSupported Languages: Arabic, English\n'));
                 break;
-            case 'about':
-                console.log(chalk.cyan('\nCrop Studio Code v' + VERSION));
-                console.log(chalk.gray('A powerful AI-driven development studio from Global Company'));
-                console.log(chalk.gray('Rebranding Identity Project 2026\n'));
+            case 'version':
+                console.log(chalk.cyan(`\nCrop Studio Code v${VERSION}`));
+                console.log(chalk.gray('Built by Alpha B Team'));
+                console.log(chalk.gray('Unbound at Crop Studio Code\n'));
                 break;
         }
     }
@@ -306,13 +375,40 @@ class CropStudioCLI {
         console.log(chalk.green(`
 ╔═══════════════════════════════════════════════════════════╗
 ║                                                           ║
-║          🌾 CROP STUDIO CODE 🌾                          ║
+║          🌾 CROP STUDIO CODE (CSC) 🌾                   ║
 ║     AI-Powered Development Studio v${VERSION}              ║
 ║                                                           ║
-║          From Global Company                             ║
-║          Rebranding Identity Project 2026                ║
+║          Built by Alpha B Team                           ║
+║          Unbound at Crop Studio Code                     ║
 ║                                                           ║
 ╚═══════════════════════════════════════════════════════════╝
+        `));
+    }
+
+    printHelp() {
+        console.log(chalk.cyan(`
+Crop Studio Code (CSC) - CLI Commands
+
+Usage:
+  csc [command] [options]
+
+Commands:
+  setup, builder    Start the Builder with Agent setup wizard
+  generate          Generate code from description
+  analyze           Analyze code for issues
+  explain           Explain code functionality
+  refactor          Refactor code for improvements
+  version, -v       Show version information
+  help, -h          Show this help message
+
+Examples:
+  csc                    # Start interactive mode
+  csc setup              # Run setup wizard
+  csc generate           # Generate code
+  csc --version          # Show version
+
+For more information, visit:
+  https://github.com/global-developers-labs/crop-studio-code
         `));
     }
 
